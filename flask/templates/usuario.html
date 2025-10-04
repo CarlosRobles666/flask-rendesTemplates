@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/estilos.css') }}">
+    <title>usuarios</title>
+</head>
+<body>
+    
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <ul>
+                {% for message in messages %}
+                    <li>{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+
+    <div class="">
+        <table>
+            <tr>
+                <th>nombre</th>
+      
+                <th>epellido</th>
+         
+                <th>telefono</th>
+            
+                <th>email</th>
+            </tr>
+        {%if usuario %}
+        <tr>
+            <td>{{usuario.nombre}}</td>
+            <td>{{usuario.apellido}}</td>
+            <td>{{usuario.email}}</td>
+            <td>{{usuario.telefono}}</td>
+            
+        </tr>
+        {% endif %}
+        </table>
+    </div>
+</body>
+</html>

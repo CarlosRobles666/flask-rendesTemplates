@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EditarRegistro</title>
+</head>
+<body>
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <ul>
+                {% for message in messages %}
+                    <li>{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+
+    <div class="container">
+        <form action="registro" method="POST">
+            <input type="text" name="nombre" value="{{usuario.nombre}}" disabled><br>
+            <input type="text" name="apellido" value="{{usuario.apellido}}" disabled><br>
+            <input type="text" name="email" value="{{usuario.email}}" disabled><br>
+            <input type="text" name="telefono" value="{{usuario.telefono}}" disabled><br>
+            <input type="submit" value="Registrar">
+        </form>
+    </div>
+</body>
+</html>

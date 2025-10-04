@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/estilos.css') }}">
+    <title>usuarios</title>
+</head>
+<body>
+    
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <ul>
+                {% for message in messages %}
+                    <li>{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+
+    <div class="contenedor">
+        <table>
+            <tr>
+                <th>IdUsuario</th>
+                <th>Nombre</th>
+                <th>Apellido</th>
+                <th>Email</th>
+                <th>Telefono</th>
+                <th>opciones</th>
+                {%if usuarios%}
+                    {% for usuario in usuarios %}
+                        <tr>
+                            <td>{{usuario['idusuario']}}</td>
+                            <td>{{usuario['nombre']}}</td>
+                            <td>{{usuario['apellido']}}</td>
+                            <td>{{usuario['email']}}</td>
+                            <td>{{usuario['telefono']}}</td>
+                            <td>
+                            <a href="usuario/{{usuario.idusuario}}">Ver</a>
+                            <a href="eliminar/{{usuario.idusuario}}">Eliminar</a>
+                            <a href="editar/{{usuario.idusuario}}">Editar</a></td>
+                        </tr>
+                    {% endfor %}
+                    {%else%}
+                        <tr>no hay usuarios </tr>
+                        {%endif%}
+            </tr>
+            
+        </table>
+    </div>
+</body>
+</html>

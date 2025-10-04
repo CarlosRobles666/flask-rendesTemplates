@@ -1,0 +1,54 @@
+.contenedor {
+margin-left: 15%;
+}
+
+table {
+    
+    width: 80%; /* Ocupa todo el ancho disponible */
+    border-collapse: collapse; /* Colapsa los bordes de las celdas */
+    margin-bottom: 20px; /* Margen inferior para separar de otros elementos */
+    font-family: Arial, sans-serif; /* Fuente legible */
+}
+
+th {
+    background-color: #af9ff2; /* Color de fondo gris claro */
+    text-align: left; /* Alineación del texto a la izquierda */
+    padding: 10px; /* Espaciado interno */
+    border-bottom: 1px solid #080808; /* Borde inferior sutil */
+  }
+
+  /* Estilos para las celdas de datos */
+td {
+    padding: 10px; /* Espaciado interno */
+    border-bottom: 1px solid #080808; /* Borde inferior sutil */
+  }
+  
+  /* Estilos para filas pares e impares (para efecto cebra) */
+  tr:nth-child(even) {
+    background-color: #f9f9f9; /* Color de fondo más claro para filas pares */
+  }
+  
+  /* Estilos al pasar el ratón por encima de una fila */
+  tr:hover {
+    background-color: #b9b9b9; /* Resaltar fila al pasar el ratón */
+  }
+  
+  /* Estilos para los botones "Eliminar" y "Editar" */
+  .eliminar, .editar {
+    padding: 5px 10px;
+    border: none;
+    cursor: pointer;
+    border-radius: 3px;
+    font-size: 0.9em;
+  }
+  
+  .eliminar {
+    background-color: #dc3545; /* Rojo para eliminar */
+    color: white;
+  }
+  
+  .editar {
+    background-color: #007bff; /* Azul para editar */
+    color: white;
+    margin-left: 5px; /* Espacio entre botones */
+  }
