@@ -67,11 +67,11 @@ def eliminar_usuario(idusuario):
     conn.close
     return "usuario eliminado"
 
-
+# Ruta principal que muestra la plantilla index.html con el título "sobre nosotros"
 @app.route("/")
 def hello():
     return render_template("index.html", titulo="sobre nosotros")
-
+# Procesa el formulario de registro, crea un nuevo usuario y muestra mensajes de éxito o error
 @app.route("/registro", methods=["POST"])
 def registro():
     if request.method == "POST":
@@ -84,7 +84,8 @@ def registro():
         return redirect(url_for("registrarse"))
     flash("se presento un error")
     return redirect(url_for("registrarse"))
-    
+# Ruta para mostrar la página de registro
+# Cuando un usuario accede a "/registrarse", se carga y muestra la plantilla HTML "registrarse.html"    
 @app.route("/registrarse")
 def registrarse():
     return render_template("registrarse.html")
@@ -116,5 +117,6 @@ def editar(id):
     usuario = obtener_usuario(id)
     return render_template("editar.html", usuario=usuario)
 
-# if __name__ == "__main__":
-#     app.run(debug=True) 
+ if __name__ == "__main__":
+
+    app.run(debug=True) 
